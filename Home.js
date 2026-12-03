@@ -1,5 +1,5 @@
 import React,{useState} from 'react';
-import {StatusBar, StyleSheet, Text, TouchableOpacity, View, SectionList, Alert} from 'react-native';
+import {StatusBar, StyleSheet, Text, TouchableOpacity, View, SectionList, Alert, Image} from 'react-native';
 import {datasource} from './Data.js';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import FontAwesome6 from "@expo/vector-icons/FontAwesome6";
@@ -72,8 +72,24 @@ const styles = StyleSheet.create({
         alignItems: 'center',
         backgroundColor: '#1A1A1A',
         borderRadius: 15,
-        padding: 15,
+        padding: 12,
         marginBottom: 8,
+    },
+    photo: {
+        width: 70,
+        height: 70,
+        borderRadius: 10,
+        marginRight: 12,
+        backgroundColor: '#333333',
+    },
+    noPhoto: {
+        width: 70,
+        height: 70,
+        borderRadius: 10,
+        marginRight: 12,
+        backgroundColor: '#2A2A2A',
+        justifyContent: 'center',
+        alignItems: 'center',
     },
     cardLeft: {
         flex: 1,
@@ -123,7 +139,7 @@ const Home = ({navigation}) => {
 
     // Load the data from device memory
     const getData = async() => {
-        let datastr = await AsyncStorage.getItem("gemdata");
+        let datastr = await AsyncStorage.getItem("hiddengemsdata");
         if(datastr!=null) {
             let jsondata = JSON.parse(datastr);
             setMydata(jsondata);
@@ -180,6 +196,16 @@ const Home = ({navigation}) => {
             badgeTextStyle = styles.badgeTextVisited;
         }
 
+        // Show the photo if there is an image link, otherwise show an image icon
+        let photo = (
+            <View style={styles.noPhoto}>
+                <FontAwesome6 name="image" size={26} color="#555555" />
+            </View>
+        );
+        if (item.image != undefined && item.image != "") {
+            photo = <Image source={{uri: item.image}} style={styles.photo} />;
+        }
+
         return (
             <TouchableOpacity style={styles.card}
             onPress={()=>
@@ -189,6 +215,7 @@ const Home = ({navigation}) => {
                 }
             }
             >
+                {photo}
                 <View style={styles.cardLeft}>
                     <Text style={styles.placeName}>{item.name}</Text>
                     <Text style={styles.placeInfo}>{item.area}  ·  {item.price}</Text>

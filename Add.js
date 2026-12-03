@@ -1,5 +1,5 @@
 import React,{useState} from 'react';
-import {StyleSheet, Text, TouchableOpacity, View, ScrollView, Alert} from 'react-native';
+import {StyleSheet, Text, TouchableOpacity, View, ScrollView, Alert, Image} from 'react-native';
 import {Picker} from '@react-native-picker/picker';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import InputBox from './components/InputBox.js';
@@ -11,12 +11,19 @@ const Add = ({navigation, route}) => {
     const [price, setPrice] = useState("$");
     const [status, setStatus] = useState("Want to Visit");
     const [rating, setRating] = useState(1);
+    const [image, setImage] = useState("");
 
     // Save the data to device memory
     const setData = async(value) => {
-        AsyncStorage.setItem("gemdata", value);
+        AsyncStorage.setItem("hiddengemsdata", value);
         navigation.navigate("Home");
     };
+
+    // Show a preview of the photo once an image link is typed in
+    let preview = null;
+    if (image != "") {
+        preview = <Image source={{uri: image}} style={styles.preview} />;
+    }
 
     return (
         <ScrollView style={styles.container}>
@@ -24,6 +31,8 @@ const Add = ({navigation, route}) => {
 
             <InputBox label="Place Name:" value={name} onChangeText={(text)=>setName(text)}/>
             <InputBox label="Area:" value={area} onChangeText={(text)=>setArea(text)}/>
+            <InputBox label="Image Link (optional):" value={image} onChangeText={(text)=>setImage(text)}/>
+            {preview}
 
             <Text style={styles.label}>Category:</Text>
             <View style={styles.pickerBox}>
@@ -75,7 +84,7 @@ const Add = ({navigation, route}) => {
                     if (status!="Visited") {
                         finalRating = 0;
                     }
-                    let item = {name:name, area:area, price:price, rating:finalRating, status:status};
+                    let item = {name:name, area:area, price:price, rating:finalRating, status:status, image:image};
 
                     // Find which section the chosen category is in
                     let indexnum = 0;
@@ -118,6 +127,13 @@ const styles = StyleSheet.create({
         color: '#AAAAAA',
         fontSize: 14,
         marginBottom: 6,
+    },
+    preview: {
+        width: '100%',
+        height: 180,
+        borderRadius: 10,
+        marginBottom: 15,
+        backgroundColor: '#333333',
     },
     pickerBox: {
         backgroundColor: '#F2F2F2',

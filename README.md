@@ -116,30 +116,6 @@ HiddenGems/
 
 ---
 
-## Adding your own photos
-1. Find a photo of the place online (for example on [Unsplash](https://unsplash.com)).
-2. Long-press (phone) or right-click (computer) the photo and choose **Copy image address** / **Copy image link**.
-3. Paste the link into the **Image Link** box on the Add or Edit screen.
-
-Tip: the link should point straight to the picture (it usually ends in `.jpg` or `.png`), not to a web page.
-
----
-
-## Photo credits
-The starting photos are from **[Unsplash](https://unsplash.com)** and are free to use under the Unsplash License. The Haji Lane photo is by big.tiny.belly (@bigtinybelly).
-
----|---|
-| Chye Seng Huat Hardware | Edificio en Jalan Besar, 115, Singapur, 2023-08-17, DD 10.jpg (street view of Jalan Besar) |
-| Tiong Bahru Bakery | Chocolate tart shaped like a slipper, Tiong Bahru Bakery, Raffles City Shopping Centre, Singapore - 20150501.jpg, by Smuconlaw |
-| Old Airport Road Food Centre | Old Airport Road FC front sign and garden.jpg, by Orderinchaos |
-| Tekka Centre | Tekka Centre Wet Market.jpg, by Kari.Shouur |
-| Coney Island | Causeway to Coney Island 180622.jpg |
-| Henderson Waves | Henderson Wave Bridge (I).jpg |
-| Haji Lane | Street Lane at Bugis Arab and Haji Lane Streets in Singapore - Ypphotography.jpg, by Ypphoto.graphy |
-| Joo Chiat Road | The iconic colorful shophouses in Joo Chiat.jpg, by Tabledreamer |
-
----
-
 ## Technologies used
 - React Native (Expo)
 - React Navigation (Native Stack)
